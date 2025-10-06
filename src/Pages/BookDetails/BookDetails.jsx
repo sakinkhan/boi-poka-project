@@ -1,6 +1,7 @@
 import React from "react";
 import { useLoaderData, useParams } from "react-router";
 import { addToStoreDB } from "../../Utilities/addToDB";
+import { ToastContainer, toast } from 'react-toastify';
 
 const BookDetails = () => {
   const { id } = useParams();
@@ -27,6 +28,7 @@ const BookDetails = () => {
     // if book already exist then show an alert
     // if book does not exist then push in the collection
     addToStoreDB(id);
+    toast.success("The book has been added to the Read List");
 
   };
 
@@ -115,6 +117,10 @@ const BookDetails = () => {
           </div>
         </div>
       </div>
+      <ToastContainer 
+        position="bottom-center"
+        theme="colored"
+      />
     </div>
   );
 };

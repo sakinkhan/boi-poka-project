@@ -4,6 +4,9 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
 import { getStoredBook } from "../../Utilities/addToDB";
 import ReadListedBook from "../ReadListedBook/ReadListedBook";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+
 
 const ReadList = () => {
     const [readlist, setReadList] = useState([]);
@@ -39,9 +42,10 @@ const ReadList = () => {
         <div className="flex justify-center my-6">
             <div className="dropdown dropdown-bottom dropdown-center">
                 <div tabIndex={0} role="button" className="btn m-1 bg-[#23BE0A] text-white work-sans-font font-semibold text-[18px]">
-                    Sort By: {sort? sort : `⬇️`} 
+                    {sort? `Sort By: ${sort}` : `Sort By`} {!sort && <FontAwesomeIcon icon={faChevronDown} />}
                 </div>
                 <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+                    <li><a onClick={()=> handleSort("")}>Reset</a></li>
                     <li><a onClick={()=> handleSort("Rating")}>Rating</a></li>
                     <li><a onClick={()=> handleSort("Number of pages")}>Number of pages</a></li>
                     <li><a onClick={()=> handleSort("Publisher year")}>Publisher year</a></li>

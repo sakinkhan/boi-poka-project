@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 const ReadListedBook = ({ book }) => {
   const {
@@ -11,6 +12,7 @@ const ReadListedBook = ({ book }) => {
     totalPages,
     yearOfPublishing,
     tags,
+    bookId
   } = book;
   return (
     <div className="card card-side bg-base-100 shadow-sm border border-[#131313]/15 p-6 my-6">
@@ -50,7 +52,9 @@ const ReadListedBook = ({ book }) => {
         <div className="card-actions justify-start border-t border-[#131313]/15 pt-4">
           <button className="btn btn-primary rounded-full bg-[#328EFF]/15 border-none shadow-none text-[#328EFF] cursor-auto">Category: {category}</button>
           <button className="btn btn-primary rounded-full bg-[#FFAC33]/15 border-none shadow-none text-[#FFAC33] cursor-auto">Rating: {rating}</button>
-          <button className="btn btn-primary rounded-full bg-[#23BE0A] border-none shadow-none text-white hover:bg-[#40704a]">View Details</button>
+          <Link to={`/bookDetails/${bookId}`}>
+            <button className="btn btn-primary rounded-full bg-[#23BE0A] border-none shadow-none text-white hover:bg-[#40704a]">View Details</button>
+          </Link>
         </div>
       </div>
     </div>

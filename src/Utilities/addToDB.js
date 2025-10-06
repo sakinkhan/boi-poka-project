@@ -1,3 +1,4 @@
+import { ToastContainer, toast } from 'react-toastify';
 const getStoredBook = () => {
     const storedBookStr = localStorage.getItem("readlist");
 
@@ -13,7 +14,8 @@ const addToStoreDB = (id) => {
     const storedBookData = getStoredBook();
 
     if (storedBookData.includes(id)) {
-        alert ("This book already exists in Read list");
+        toast.error ("This book already exists in Read list");
+        return;
     }
     else {
         storedBookData.push(id);
